@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "l8-bench"
+version = "0.1.0"
+description = "Benchmark tool for L8 OS - measure decisions/second, latency, and throughput"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    { name = "Layer8", email = "hello@layer8.dev" }
+]
+keywords = ["benchmark", "ai", "llm", "inference", "granville", "l8-os"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Benchmark",
+]
+
+dependencies = [
+    "msgpack>=1.0.0",
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "httpx>=0.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/rjpruitt16/l8-bench"
+Repository = "https://github.com/rjpruitt16/l8-bench"
+
+[project.scripts]
+l8-bench = "l8_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["l8_bench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
